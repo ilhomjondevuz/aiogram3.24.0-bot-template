@@ -4,7 +4,7 @@ import sys
 
 from loader import dp, bot
 import middlewares, filters, handlers
-from middlewares.check_subscrube import SubscribeMessageMiddleware
+from middlewares.check_subscribe import SubscribeMessageMiddleware
 from utils.notify_admins import on_startup_notify
 from utils.set_bot_commands import set_default_commands
 
