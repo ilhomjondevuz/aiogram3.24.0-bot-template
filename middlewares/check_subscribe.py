@@ -22,20 +22,22 @@ class SubscribeMessageMiddleware(BaseMiddleware):
                 chat = await bot.get_chat(channel)
                 member = await bot.get_chat_member(chat.id, user_id)
 
+                # Agar foydalanuvchi obuna bo‘lmagan bo‘lsa
                 if member.status in ("left", "kicked"):
 
-                    # Kanal linki
+                    # Kanal linki (username bo‘lsa to‘g‘ridan-to‘g‘ri, bo‘lmasa doimiy invite link)
                     if chat.username:
                         link = f"https://t.me/{chat.username}"
                     else:
-                        invite = await bot.create_chat_invite_link(chat.id)
-                        link = invite.invite_link
+                        # doimiy link olish
+                        link = await bot.export_chat_invite_link(chat.id)
 
                     text = (
                         f"❌ Siz <a href=\"{link}\">{chat.title}</a> "
                         f"kanaliga obuna bo‘lishingiz kerak!"
                     )
 
+                    # Xabar yuborish
                     if isinstance(obj, Message):
                         await obj.answer(text, parse_mode="HTML")
                     else:  # CallbackQuery
