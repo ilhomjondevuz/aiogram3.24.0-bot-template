@@ -103,8 +103,11 @@ celerybeat.pid
 
 # Environments
 .env
+<<<<<<< HEAD
 !.env.example
 .env./*
+=======
+>>>>>>> 37a4c38bf0fa18368c817683bd54d78561335747
 .venv
 env/
 venv/
