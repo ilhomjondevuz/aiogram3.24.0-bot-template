@@ -22,8 +22,8 @@ async def main() -> None:
     await dp.start_polling(bot)
 
 # Middleware ro'yxatdan o'tkazish
-dp.message.middleware(SubscribeMessageMiddleware())       # messagelar uchun
-dp.callback_query.middleware(SubscribeMessageMiddleware())
+# dp.message.middleware(SubscribeMessageMiddleware())       # messagelar uchun
+# dp.callback_query.middleware(SubscribeMessageMiddleware())
 
 
 if __name__ == "__main__":
