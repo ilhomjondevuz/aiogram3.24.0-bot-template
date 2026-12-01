@@ -22,6 +22,3 @@ class SubscribeFilter(BaseFilter):
             if member.status in ("left", "kicked"):
                 return False
         return True
-
-
-
